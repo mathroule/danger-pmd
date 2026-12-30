@@ -103,3 +103,9 @@ It fails if `report_files` is empty.
 3. Run `bundle exec rake spec` to run the tests.
 4. Use `bundle exec guard` to automatically have tests run as you make changes.
 5. Make your changes.
+
+## Release
+
+1. Bump `Pmd::VERSION` in `lib/pmd/gem_version.rb` in a pull request and merge it.
+2. Run the [Release](https://github.com/mathroule/danger-pmd/actions/workflows/release.yml) workflow on `main`.
+   It runs the checks, publishes the gem to RubyGems.org with trusted publishing, pushes the `v<version>` tag and creates the GitHub release.
