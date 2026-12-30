@@ -2,7 +2,7 @@
 
 # Represent a PMD file.
 class PmdFile
-  require_relative './pmd_violation'
+  require_relative 'pmd_violation'
 
   attr_accessor :file
 

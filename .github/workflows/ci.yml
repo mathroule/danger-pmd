@@ -20,16 +20,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: [ '3.0' ]
+        # '.ruby-version' runs the version pinned in the .ruby-version file.
+        ruby: [ '3.3', '3.4', '4.0', '.ruby-version' ]
     steps:
       - uses: actions/checkout@v7
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: ${{ matrix.ruby }}
+          ruby-version: ${{ matrix.ruby != '.ruby-version' && matrix.ruby || '' }}
           bundler-cache: true
       - name: Run specs
         run: bundle exec rake specs
+      - name: Upload coverage to Codecov
+        if: matrix.ruby == '.ruby-version'
+        uses: codecov/codecov-action@v7
+        with:
+          files: coverage/coverage.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
 
   lint:
     name: Lint
@@ -39,9 +47,20 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.0'
           bundler-cache: true
       - name: Run RuboCop
         run: bundle exec rake rubocop
       - name: Lint Danger plugin
         run: bundle exec rake spec_docs
+
+  build:
+    name: Build gem
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Build gem
+        run: gem build danger-pmd.gemspec --strict
