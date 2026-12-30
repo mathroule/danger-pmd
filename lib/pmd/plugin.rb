@@ -37,7 +37,7 @@ module Danger
   # @see mathroule/danger-pmd
   # @tags java, android, pmd
   class DangerPmd < Plugin
-    require_relative './entity/pmd_file'
+    require_relative 'entity/pmd_file'
 
     # Custom Gradle task to run.
     # This is useful when your project has different flavors.
@@ -124,7 +124,7 @@ module Danger
         exec_gradle_task
       end
 
-      report_files_expanded = Dir.glob(report_files).sort
+      report_files_expanded = Dir.glob(report_files)
       raise("Could not find matching PMD report files for #{report_files} inside current directory") if report_files_expanded.empty?
 
       do_comment(report_files_expanded, inline_mode)

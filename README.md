@@ -98,7 +98,7 @@ It fails if `report_files` is empty.
 
 ## Development
 
-1. Clone this repo
+1. Clone this repo and install the Ruby version from `.ruby-version` (e.g. `rbenv install`).
 2. Run `bundle install` to setup dependencies.
 3. Run `bundle exec rake spec` to run the tests.
 4. Use `bundle exec guard` to automatically have tests run as you make changes.
