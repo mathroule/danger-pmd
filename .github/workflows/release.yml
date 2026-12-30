@@ -24,12 +24,12 @@ jobs:
       contents: write # push the tag and create the GitHub release
       id-token: write # RubyGems.org trusted publishing
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+        uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
         with:
           bundler-cache: true
 
@@ -47,7 +47,7 @@ jobs:
         run: bundle exec rake spec
 
       - name: Publish to RubyGems.org
-        uses: rubygems/release-gem@v1
+        uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1.5.0
 
       - name: Create GitHub release
         env:
