@@ -1,7 +1,7 @@
 name: Release
 
 # Publishes the version in lib/pmd/gem_version.rb to RubyGems.org, tags it
-# (v<version>) and creates the matching GitHub release.
+# (<version>) and creates the matching GitHub release.
 #
 # To release: bump Pmd::VERSION in a pull request, merge it, then run this
 # workflow from the Actions tab on main.
@@ -37,8 +37,8 @@ jobs:
         id: version
         run: |
           version="$(ruby -r ./lib/pmd/gem_version -e 'print Pmd::VERSION')"
-          if git rev-parse -q --verify "refs/tags/v${version}" >/dev/null; then
-            echo "::error::Tag v${version} already exists. Bump Pmd::VERSION before releasing."
+          if git rev-parse -q --verify "refs/tags/${version}" >/dev/null; then
+            echo "::error::Tag ${version} already exists. Bump Pmd::VERSION before releasing."
             exit 1
           fi
           echo "version=${version}" >> "$GITHUB_OUTPUT"
@@ -53,4 +53,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.version.outputs.version }}
-        run: gh release create "v${VERSION}" pkg/*.gem --title "${VERSION}" --generate-notes --verify-tag
+        run: gh release create "${VERSION}" pkg/*.gem --title "${VERSION}" --generate-notes --verify-tag

@@ -1,6 +1,10 @@
-require 'bundler/gem_tasks'
+require 'bundler/gem_helper'
 require 'rspec/core/rake_task'
 require 'rubocop/rake_task'
+
+# Tag releases as "1.1.0" rather than Bundler's default "v1.1.0", matching earlier tags.
+Bundler::GemHelper.prepend(Module.new { def version_tag = version.to_s })
+Bundler::GemHelper.install_tasks
 
 RSpec::Core::RakeTask.new(:specs)
 
